@@ -1,0 +1,864 @@
+{
+  "retriever": "baseline_retriever:BaselineRetriever",
+  "gold_set": "c460cd3ccd0d",
+  "queries_in_average": 14,
+  "average": {
+    "P@3": 0.2857142857142857,
+    "P@5": 0.2,
+    "R@3": 0.47619047619047616,
+    "R@5": 0.5357142857142857,
+    "MRR@5": 0.6071428571428571
+  },
+  "best_possible_precision": {
+    "P@3": 0.6190476190476192,
+    "P@5": 0.37142857142857144
+  },
+  "average_by_tag": {
+    "acronym": {
+      "queries": 1,
+      "P@3": 0.0,
+      "P@5": 0.0,
+      "R@3": 0.0,
+      "R@5": 0.0,
+      "MRR@5": 0.0
+    },
+    "cross-category": {
+      "queries": 2,
+      "P@3": 0.16666666666666666,
+      "P@5": 0.1,
+      "R@3": 0.16666666666666666,
+      "R@5": 0.16666666666666666,
+      "MRR@5": 0.5
+    },
+    "look-alikes": {
+      "queries": 7,
+      "P@3": 0.19047619047619047,
+      "P@5": 0.17142857142857146,
+      "R@3": 0.23809523809523808,
+      "R@5": 0.35714285714285715,
+      "MRR@5": 0.5
+    },
+    "plain wording": {
+      "queries": 8,
+      "P@3": 0.2916666666666667,
+      "P@5": 0.19999999999999998,
+      "R@3": 0.5208333333333333,
+      "R@5": 0.5625,
+      "MRR@5": 0.75
+    },
+    "several problems": {
+      "queries": 1,
+      "P@3": 0.3333333333333333,
+      "P@5": 0.4,
+      "R@3": 0.5,
+      "R@5": 1.0,
+      "MRR@5": 0.5
+    },
+    "textbook wording": {
+      "queries": 5,
+      "P@3": 0.26666666666666666,
+      "P@5": 0.16,
+      "R@3": 0.4,
+      "R@5": 0.4,
+      "MRR@5": 0.4
+    }
+  },
+  "zero_score_results": 5,
+  "zero_score_hits": 0,
+  "per_query": [
+    {
+      "id": "Q01",
+      "tests": [
+        "textbook wording"
+      ],
+      "query": "SQL injection through unvalidated request parameters",
+      "relevant": [
+        "T-001",
+        "T-002",
+        "T-003"
+      ],
+      "retrieved": [
+        {
+          "id": "T-001",
+          "score": 0.3785,
+          "relevant": true
+        },
+        {
+          "id": "T-002",
+          "score": 0.2041,
+          "relevant": true
+        },
+        {
+          "id": "T-003",
+          "score": 0.17,
+          "relevant": true
+        },
+        {
+          "id": "T-010",
+          "score": 0.1033,
+          "relevant": false
+        },
+        {
+          "id": "T-019",
+          "score": 0.0956,
+          "relevant": false
+        }
+      ],
+      "missed": [],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 1.0,
+        "P@5": 0.6,
+        "R@3": 1.0,
+        "R@5": 1.0,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 1.0,
+        "P@5": 0.6
+      }
+    },
+    {
+      "id": "Q02",
+      "tests": [
+        "plain wording",
+        "cross-category",
+        "look-alikes"
+      ],
+      "query": "Patients open their lab reports at /reports/4821. The API confirms they are signed in and then returns whichever report number was requested.",
+      "relevant": [
+        "T-016",
+        "T-017",
+        "T-025"
+      ],
+      "retrieved": [
+        {
+          "id": "T-017",
+          "score": 0.1877,
+          "relevant": true
+        },
+        {
+          "id": "T-028",
+          "score": 0.1018,
+          "relevant": false
+        },
+        {
+          "id": "T-004",
+          "score": 0.085,
+          "relevant": false
+        },
+        {
+          "id": "T-011",
+          "score": 0.0713,
+          "relevant": false
+        },
+        {
+          "id": "T-008",
+          "score": 0.0664,
+          "relevant": false
+        }
+      ],
+      "missed": [
+        "T-016",
+        "T-025"
+      ],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "R@3": 0.3333333333333333,
+        "R@5": 0.3333333333333333,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 1.0,
+        "P@5": 0.6
+      }
+    },
+    {
+      "id": "Q03",
+      "tests": [
+        "plain wording"
+      ],
+      "query": "Account recovery links contain a code that an outsider can guess",
+      "relevant": [
+        "T-028"
+      ],
+      "retrieved": [
+        {
+          "id": "T-019",
+          "score": 0.1603,
+          "relevant": false
+        },
+        {
+          "id": "T-022",
+          "score": 0.1113,
+          "relevant": false
+        },
+        {
+          "id": "T-013",
+          "score": 0.1039,
+          "relevant": false
+        },
+        {
+          "id": "T-026",
+          "score": 0.0997,
+          "relevant": false
+        },
+        {
+          "id": "T-021",
+          "score": 0.065,
+          "relevant": false
+        }
+      ],
+      "missed": [
+        "T-028"
+      ],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "R@3": 0.0,
+        "R@5": 0.0,
+        "MRR@5": 0.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2
+      }
+    },
+    {
+      "id": "Q04",
+      "tests": [
+        "plain wording",
+        "look-alikes"
+      ],
+      "query": "Users paste a link and our servers download whatever it points to, to build a preview card. The servers sit in a cloud network next to internal services.",
+      "relevant": [
+        "T-007",
+        "T-008",
+        "T-009"
+      ],
+      "retrieved": [
+        {
+          "id": "T-008",
+          "score": 0.1682,
+          "relevant": true
+        },
+        {
+          "id": "T-016",
+          "score": 0.1447,
+          "relevant": false
+        },
+        {
+          "id": "T-029",
+          "score": 0.123,
+          "relevant": false
+        },
+        {
+          "id": "T-018",
+          "score": 0.1202,
+          "relevant": false
+        },
+        {
+          "id": "T-007",
+          "score": 0.0823,
+          "relevant": true
+        }
+      ],
+      "missed": [
+        "T-009"
+      ],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "R@3": 0.3333333333333333,
+        "R@5": 0.6666666666666666,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 1.0,
+        "P@5": 0.6
+      }
+    },
+    {
+      "id": "Q05",
+      "tests": [
+        "no answer"
+      ],
+      "query": "Login endpoint allows unlimited password guesses",
+      "relevant": [],
+      "retrieved": [
+        {
+          "id": "T-005",
+          "score": 0.2449,
+          "relevant": false
+        },
+        {
+          "id": "T-002",
+          "score": 0.1577,
+          "relevant": false
+        },
+        {
+          "id": "T-024",
+          "score": 0.1454,
+          "relevant": false
+        },
+        {
+          "id": "T-027",
+          "score": 0.1308,
+          "relevant": false
+        },
+        {
+          "id": "T-020",
+          "score": 0.0918,
+          "relevant": false
+        }
+      ],
+      "missed": [],
+      "zero_score_results": 0,
+      "zero_score_hits": 0
+    },
+    {
+      "id": "Q06",
+      "tests": [
+        "plain wording",
+        "look-alikes"
+      ],
+      "query": "Script saved in a product review runs in the browser of everyone who reads it",
+      "relevant": [
+        "T-013"
+      ],
+      "retrieved": [
+        {
+          "id": "T-015",
+          "score": 0.1783,
+          "relevant": false
+        },
+        {
+          "id": "T-003",
+          "score": 0.1175,
+          "relevant": false
+        },
+        {
+          "id": "T-020",
+          "score": 0.0871,
+          "relevant": false
+        },
+        {
+          "id": "T-001",
+          "score": 0.0654,
+          "relevant": false
+        },
+        {
+          "id": "T-026",
+          "score": 0.061,
+          "relevant": false
+        }
+      ],
+      "missed": [
+        "T-013"
+      ],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "R@3": 0.0,
+        "R@5": 0.0,
+        "MRR@5": 0.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2
+      }
+    },
+    {
+      "id": "Q07",
+      "tests": [
+        "plain wording"
+      ],
+      "query": "Service-to-service calls inside the cluster use HTTPS but accept any certificate",
+      "relevant": [
+        "T-029"
+      ],
+      "retrieved": [
+        {
+          "id": "T-029",
+          "score": 0.3748,
+          "relevant": true
+        },
+        {
+          "id": "T-026",
+          "score": 0.1258,
+          "relevant": false
+        },
+        {
+          "id": "T-002",
+          "score": 0.0913,
+          "relevant": false
+        },
+        {
+          "id": "T-010",
+          "score": 0.0831,
+          "relevant": false
+        },
+        {
+          "id": "T-004",
+          "score": 0.0744,
+          "relevant": false
+        }
+      ],
+      "missed": [],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "R@3": 1.0,
+        "R@5": 1.0,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2
+      }
+    },
+    {
+      "id": "Q08",
+      "tests": [
+        "textbook wording",
+        "cross-category",
+        "look-alikes"
+      ],
+      "query": "Missing function-level authorization on administrative operations",
+      "relevant": [
+        "T-018",
+        "T-024"
+      ],
+      "retrieved": [
+        {
+          "id": "T-010",
+          "score": 0.1922,
+          "relevant": false
+        },
+        {
+          "id": "T-017",
+          "score": 0.0953,
+          "relevant": false
+        },
+        {
+          "id": "T-001",
+          "score": 0.0,
+          "relevant": false
+        },
+        {
+          "id": "T-002",
+          "score": 0.0,
+          "relevant": false
+        },
+        {
+          "id": "T-003",
+          "score": 0.0,
+          "relevant": false
+        }
+      ],
+      "missed": [
+        "T-018",
+        "T-024"
+      ],
+      "zero_score_results": 3,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "R@3": 0.0,
+        "R@5": 0.0,
+        "MRR@5": 0.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4
+      }
+    },
+    {
+      "id": "Q09",
+      "tests": [
+        "plain wording",
+        "look-alikes"
+      ],
+      "query": "Our service serializes objects, stores them outside the process and loads them back on later requests. Customers can influence part of the stored data.",
+      "relevant": [
+        "T-021",
+        "T-022"
+      ],
+      "retrieved": [
+        {
+          "id": "T-022",
+          "score": 0.2122,
+          "relevant": true
+        },
+        {
+          "id": "T-029",
+          "score": 0.0493,
+          "relevant": false
+        },
+        {
+          "id": "T-012",
+          "score": 0.0486,
+          "relevant": false
+        },
+        {
+          "id": "T-030",
+          "score": 0.047,
+          "relevant": false
+        },
+        {
+          "id": "T-011",
+          "score": 0.0456,
+          "relevant": false
+        }
+      ],
+      "missed": [
+        "T-021"
+      ],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "R@3": 0.5,
+        "R@5": 0.5,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4
+      }
+    },
+    {
+      "id": "Q10",
+      "tests": [
+        "textbook wording",
+        "look-alikes"
+      ],
+      "query": "Credentials leaking into log files",
+      "relevant": [
+        "T-010"
+      ],
+      "retrieved": [
+        {
+          "id": "T-007",
+          "score": 0.1767,
+          "relevant": false
+        },
+        {
+          "id": "T-025",
+          "score": 0.1307,
+          "relevant": false
+        },
+        {
+          "id": "T-023",
+          "score": 0.1185,
+          "relevant": false
+        },
+        {
+          "id": "T-001",
+          "score": 0.0,
+          "relevant": false
+        },
+        {
+          "id": "T-002",
+          "score": 0.0,
+          "relevant": false
+        }
+      ],
+      "missed": [
+        "T-010"
+      ],
+      "zero_score_results": 2,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "R@3": 0.0,
+        "R@5": 0.0,
+        "MRR@5": 0.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2
+      }
+    },
+    {
+      "id": "Q11",
+      "tests": [
+        "plain wording"
+      ],
+      "query": "Attacker's website makes a logged-in visitor's browser submit a change to their account without them noticing",
+      "relevant": [
+        "T-019",
+        "T-020"
+      ],
+      "retrieved": [
+        {
+          "id": "T-019",
+          "score": 0.2586,
+          "relevant": true
+        },
+        {
+          "id": "T-020",
+          "score": 0.2157,
+          "relevant": true
+        },
+        {
+          "id": "T-015",
+          "score": 0.0652,
+          "relevant": false
+        },
+        {
+          "id": "T-013",
+          "score": 0.0652,
+          "relevant": false
+        },
+        {
+          "id": "T-003",
+          "score": 0.0503,
+          "relevant": false
+        }
+      ],
+      "missed": [],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4,
+        "R@3": 1.0,
+        "R@5": 1.0,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4
+      }
+    },
+    {
+      "id": "Q12",
+      "tests": [
+        "several problems",
+        "look-alikes"
+      ],
+      "query": "The sign-in gateway trusts whatever signing method the token header declares, and it keeps the same session cookie before and after sign-in",
+      "relevant": [
+        "T-004",
+        "T-005"
+      ],
+      "retrieved": [
+        {
+          "id": "T-020",
+          "score": 0.3973,
+          "relevant": false
+        },
+        {
+          "id": "T-005",
+          "score": 0.3406,
+          "relevant": true
+        },
+        {
+          "id": "T-006",
+          "score": 0.2145,
+          "relevant": false
+        },
+        {
+          "id": "T-021",
+          "score": 0.16,
+          "relevant": false
+        },
+        {
+          "id": "T-004",
+          "score": 0.1287,
+          "relevant": true
+        }
+      ],
+      "missed": [],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.4,
+        "R@3": 0.5,
+        "R@5": 1.0,
+        "MRR@5": 0.5
+      },
+      "best_possible_precision": {
+        "P@3": 0.6666666666666666,
+        "P@5": 0.4
+      }
+    },
+    {
+      "id": "Q13",
+      "tests": [
+        "textbook wording",
+        "acronym"
+      ],
+      "query": "Cross-site scripting in pages that display user input",
+      "relevant": [
+        "T-013",
+        "T-014",
+        "T-015"
+      ],
+      "retrieved": [
+        {
+          "id": "T-020",
+          "score": 0.1484,
+          "relevant": false
+        },
+        {
+          "id": "T-017",
+          "score": 0.0882,
+          "relevant": false
+        },
+        {
+          "id": "T-022",
+          "score": 0.077,
+          "relevant": false
+        },
+        {
+          "id": "T-025",
+          "score": 0.049,
+          "relevant": false
+        },
+        {
+          "id": "T-016",
+          "score": 0.0444,
+          "relevant": false
+        }
+      ],
+      "missed": [
+        "T-013",
+        "T-014",
+        "T-015"
+      ],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.0,
+        "P@5": 0.0,
+        "R@3": 0.0,
+        "R@5": 0.0,
+        "MRR@5": 0.0
+      },
+      "best_possible_precision": {
+        "P@3": 1.0,
+        "P@5": 0.6
+      }
+    },
+    {
+      "id": "Q14",
+      "tests": [
+        "plain wording"
+      ],
+      "query": "Suppliers upload product feeds as XML files, and our parser fills in any reference that points to another file on the server",
+      "relevant": [
+        "T-023"
+      ],
+      "retrieved": [
+        {
+          "id": "T-023",
+          "score": 0.4826,
+          "relevant": true
+        },
+        {
+          "id": "T-025",
+          "score": 0.1925,
+          "relevant": false
+        },
+        {
+          "id": "T-003",
+          "score": 0.1028,
+          "relevant": false
+        },
+        {
+          "id": "T-008",
+          "score": 0.0819,
+          "relevant": false
+        },
+        {
+          "id": "T-012",
+          "score": 0.0714,
+          "relevant": false
+        }
+      ],
+      "missed": [],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "R@3": 1.0,
+        "R@5": 1.0,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2
+      }
+    },
+    {
+      "id": "Q15",
+      "tests": [
+        "textbook wording"
+      ],
+      "query": "User passwords stored as fast unsalted hashes",
+      "relevant": [
+        "T-027"
+      ],
+      "retrieved": [
+        {
+          "id": "T-027",
+          "score": 0.5048,
+          "relevant": true
+        },
+        {
+          "id": "T-017",
+          "score": 0.0727,
+          "relevant": false
+        },
+        {
+          "id": "T-013",
+          "score": 0.0605,
+          "relevant": false
+        },
+        {
+          "id": "T-025",
+          "score": 0.0403,
+          "relevant": false
+        },
+        {
+          "id": "T-016",
+          "score": 0.0366,
+          "relevant": false
+        }
+      ],
+      "missed": [],
+      "zero_score_results": 0,
+      "zero_score_hits": 0,
+      "metrics": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2,
+        "R@3": 1.0,
+        "R@5": 1.0,
+        "MRR@5": 1.0
+      },
+      "best_possible_precision": {
+        "P@3": 0.3333333333333333,
+        "P@5": 0.2
+      }
+    }
+  ]
+}
