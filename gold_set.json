@@ -1,0 +1,142 @@
+{
+  "queries": [
+    {
+      "id": "Q01",
+      "tests": ["textbook wording"],
+      "query": "SQL injection through unvalidated request parameters",
+      "relevant": {
+        "T-001": "The raw 'q' search parameter is concatenated into a SQL WHERE clause.",
+        "T-002": "The submitted username field is placed directly into the login SQL query.",
+        "T-003": "The 'sort' parameter goes into ORDER BY without an allow-list check."
+      }
+    },
+    {
+      "id": "Q02",
+      "tests": ["plain wording", "cross-category", "look-alikes"],
+      "query": "Patients open their lab reports at /reports/4821. The API confirms they are signed in and then returns whichever report number was requested.",
+      "relevant": {
+        "T-016": "Returns an invoice by id without checking that the caller owns it.",
+        "T-017": "Returns any user's profile for the id supplied, whoever is calling.",
+        "T-025": "Checks sign-in but not project membership before returning a file by id. Same missing check, different category."
+      },
+      "note": "Not relevant: T-018 and T-024 lack a role check on a privileged function. Here every patient may call the endpoint, and what is missing is the check on the individual report."
+    },
+    {
+      "id": "Q03",
+      "tests": ["plain wording"],
+      "query": "Account recovery links contain a code that an outsider can guess",
+      "relevant": {
+        "T-028": "Password-reset tokens come from a timestamp-seeded generator, so an attacker can work them out."
+      }
+    },
+    {
+      "id": "Q04",
+      "tests": ["plain wording", "look-alikes"],
+      "query": "Users paste a link and our servers download whatever it points to, to build a preview card. The servers sit in a cloud network next to internal services.",
+      "relevant": {
+        "T-007": "The server requests any webhook URL a customer gives, including internal addresses.",
+        "T-008": "The server fetches a user-supplied image URL with no limit on the destination.",
+        "T-009": "The server fetches a user-supplied URL, and its internal-address check can be bypassed. A check that can be bypassed counts as a missing one."
+      },
+      "note": "Not relevant: T-023 mentions SSRF only as a possible result of XML entity handling."
+    },
+    {
+      "id": "Q05",
+      "tests": ["no answer"],
+      "query": "Login endpoint allows unlimited password guesses",
+      "relevant": {},
+      "note": "No record describes a missing limit on login attempts. Closest are T-002 (skips the password check through SQL injection) and T-027 (cracks hashes after a leak), but neither is about limiting guesses."
+    },
+    {
+      "id": "Q06",
+      "tests": ["plain wording", "look-alikes"],
+      "query": "Script saved in a product review runs in the browser of everyone who reads it",
+      "relevant": {
+        "T-013": "Script in a saved comment runs for every user who views the thread."
+      },
+      "note": "Not relevant: T-014 and T-015 need the victim to open a crafted link, and nothing is saved."
+    },
+    {
+      "id": "Q07",
+      "tests": ["plain wording"],
+      "query": "Service-to-service calls inside the cluster use HTTPS but accept any certificate",
+      "relevant": {
+        "T-029": "The client for an internal service has TLS certificate verification turned off."
+      }
+    },
+    {
+      "id": "Q08",
+      "tests": ["textbook wording", "cross-category", "look-alikes"],
+      "query": "Missing function-level authorization on administrative operations",
+      "relevant": {
+        "T-018": "The admin export endpoint accepts any signed-in user because it has no role check.",
+        "T-024": "The delete-organization endpoint has no server-side role check. Same missing check, different category."
+      },
+      "note": "Not relevant: T-016, T-017 and T-025 lack a check on the individual object, not on the function."
+    },
+    {
+      "id": "Q09",
+      "tests": ["plain wording", "look-alikes"],
+      "query": "Our service saves program objects as bytes and later turns the bytes back into objects. Customers can influence part of those bytes.",
+      "relevant": {
+        "T-021": "Rebuilds Java objects from a cookie that the client can change.",
+        "T-022": "Unpickles Python objects from a cache whose values partly come from request input."
+      },
+      "note": "Not relevant: T-023 shares the category, but it resolves XML entities and does not rebuild objects."
+    },
+    {
+      "id": "Q10",
+      "tests": ["textbook wording", "look-alikes"],
+      "query": "Credentials leaking into log files",
+      "relevant": {
+        "T-010": "Failed calls log the full request, including the API key, in plaintext."
+      },
+      "note": "Not relevant: T-012 exposes secrets in the HTTP response and T-011 in a public repository, not in logs."
+    },
+    {
+      "id": "Q11",
+      "tests": ["plain wording"],
+      "query": "Attacker's website makes a logged-in visitor's browser submit a change to their account without them noticing",
+      "relevant": {
+        "T-019": "Another site can trigger the email-change request because there is no CSRF token or origin check.",
+        "T-020": "Another site can auto-submit the payment-method form because there is no CSRF token or SameSite limit."
+      }
+    },
+    {
+      "id": "Q12",
+      "tests": ["several problems", "look-alikes"],
+      "query": "The sign-in gateway trusts whatever signing method the token header declares, and it keeps the same session cookie before and after sign-in",
+      "relevant": {
+        "T-004": "First problem: the token verifier accepts the algorithm named in the token header.",
+        "T-005": "Second problem: the session identifier is not changed after login."
+      },
+      "note": "Not relevant: T-006 also involves a session cookie issued early, but its flaw is that endpoints ignore the pending-MFA state."
+    },
+    {
+      "id": "Q13",
+      "tests": ["textbook wording", "acronym"],
+      "query": "Cross-site scripting in pages that display user input",
+      "relevant": {
+        "T-013": "User-written comment HTML runs as script because the sanitizer misses event handlers.",
+        "T-014": "The search text is echoed into the results page without escaping.",
+        "T-015": "Text from the URL fragment is inserted into the page through innerHTML without escaping."
+      }
+    },
+    {
+      "id": "Q14",
+      "tests": ["plain wording"],
+      "query": "Suppliers upload product feeds as XML files, and our parser fills in any reference that points to another file on the server",
+      "relevant": {
+        "T-023": "The XML parser resolves external entities in uploaded files, which lets a file read local server files."
+      }
+    },
+    {
+      "id": "Q15",
+      "tests": ["textbook wording"],
+      "query": "User passwords stored as fast unsalted hashes",
+      "relevant": {
+        "T-027": "Passwords are stored as unsalted MD5, which is fast to compute."
+      }
+    }
+  ]
+}
