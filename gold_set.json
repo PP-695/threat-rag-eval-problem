@@ -77,7 +77,7 @@
     {
       "id": "Q09",
       "tests": ["plain wording", "look-alikes"],
-      "query": "Our service saves program objects as bytes and later turns the bytes back into objects. Customers can influence part of those bytes.",
+      "query": "Our service serializes objects, stores them outside the process and loads them back on later requests. Customers can influence part of the stored data.",
       "relevant": {
         "T-021": "Rebuilds Java objects from a cookie that the client can change.",
         "T-022": "Unpickles Python objects from a cache whose values partly come from request input."
